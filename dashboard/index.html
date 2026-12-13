@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital-efficiency launch radar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Pre-token protocols · ranked by how hard their capital works</p>
+    <h1>Capital-efficiency launch radar</h1>
+    <p class="lede">Every protocol in the sealed snapshot that records no token and is not a
+    wrapped, staked, bridged or exchange product — scored on inflow, scale, chain spread
+    and durability, then valued with an efficiency adjustment. No hardcoded names.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<section class="method" aria-label="Method">
+  <div class="method-inner">
+    <div class="method-card alert">
+      <h2>Fee data: none. Fallback declared.</h2>
+      <p>The intended model ranks by annualized fees per TVL dollar. This snapshot carries
+      <strong>no fee or revenue field at all</strong> — coverage <strong id="feeCoverage">0/758</strong> —
+      so no fees were invented. The fallback below measures capital efficiency from the
+      fields that do exist.</p>
+    </div>
+    <div class="method-card">
+      <h2>Efficiency score (0–100)</h2>
+      <ul class="weights">
+        <li><span>35%</span> inflow — 7-day TVL change, −10%→0, +20%→1</li>
+        <li><span>30%</span> scale — log<sub>10</sub> TVL, 10<sup>6.7</sup>→0, 10<sup>9.5</sup>→1</li>
+        <li><span>20%</span> spread — log<sub>2</sub>(1+chains), capped at 12 chains</li>
+        <li><span>15%</span> durability — days tracked, capped at 3 years</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <h2>Implied value &amp; tiers</h2>
+      <p class="formula">$16M × (TVL/$100M)<sup>0.62</sup> × (0.35 + score/55)</p>
+      <p>The 0.62 exponent stops a giant stagnant pool burying a smaller compounding one.
+      <strong>Tier B</strong> = no 7-day change reported: flagged, ranked after Tier A by TVL
+      then spread, value capped at the last Tier A row.</p>
+    </div>
+    <div class="method-card">
+      <h2>Exclusions, in order</h2>
+      <p id="exclusions">—</p>
+      <p class="fine">“Records no token” is DefiLlama's record, not proof none exists.
+      The $50M watchlist is a floor, never a ceiling: smaller early protocols are boarded too.</p>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="controls">
+      <label>Search <input id="q" type="search" placeholder="name, slug, chain…"></label>
+      <label>Category <select id="cat"></select></label>
+      <label>Tier
+        <select id="tier">
+          <option value="">A + B</option><option value="A">A · measured inflow</option>
+          <option value="B">B · unmeasured inflow</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="rank">rank (implied value)</option>
+          <option value="score">efficiency score</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7-day growth</option>
+        </select>
+      </label>
+      <label class="check"><input id="watchOnly" type="checkbox"> watchlist only</label>
+      <span class="count" id="count"></span>
+    </div>
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Efficiency</th><th>TVL</th><th>7d</th>
+        <th>Chains</th><th class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="fine" id="sourceLine"></p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <p>Implied value is this radar's own claim, not a prediction that a token will launch,
+  and not financial advice. Farm plans state cost and time; no points program or airdrop
+  is recorded in the snapshot for any row.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
